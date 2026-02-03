@@ -1,0 +1,131 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 20px;
+}
+
+.calculator {
+  width: 320px;
+  background: #1e1e2e;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.display {
+  padding: 25px 20px;
+  background: #252538;
+  text-align: right;
+  position: relative;
+}
+
+.previous-operation {
+  color: #aaa;
+  font-size: 1rem;
+  min-height: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current-operation {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-top: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px;
+  background: #2d2d44;
+}
+
+.key {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #3c3c5a;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.key:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.key:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.operator {
+  background: #f39c12;
+  font-size: 1.5rem;
+}
+
+.operator:hover {
+  background: #e67e22;
+}
+
+.equals {
+  background: #f39c12;
+  font-size: 1.8rem;
+}
+
+.equals:hover {
+  background: #e67e22;
+}
+
+.function {
+  background: #e74c3c;
+}
+
+.function:hover {
+  background: #c0392b;
+}
+
+.number {
+  background: #4a4a6d;
+}
+
+.number:hover {
+  background: #5a5a8a;
+}
+
+.zero {
+  grid-column: span 2;
+  width: auto;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #666;
+  font-size: 0.8rem;
+  background: #252538;
+}
