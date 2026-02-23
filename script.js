@@ -1,106 +1,98 @@
-// Simple calculator functionality
-document.addEventListener("DOMContentLoaded", () => {
-  const display = document.querySelector(".current-operation");
-  const previousDisplay = document.querySelector(".previous-operation");
-  let currentInput = "0";
-  let previousInput = "";
-  let operation = null;
-  let resetScreen = false;
+// Get display elements
+const previousDisplay = document.querySelector(".previous-operation");
+const currentDisplay = document.querySelector(".current-operation");
 
-  // Update display
-  function updateDisplay() {
-    display.textContent = currentInput;
-    previousDisplay.textContent = previousInput;
+// Get all buttons
+const buttons = document.querySelectorAll("button");
+
+let currentValue = "0";
+let previousValue = "";
+let operator = "";
+
+// Update display
+function updateDisplay() {
+  currentDisplay.innerText = currentValue;
+  previousDisplay.innerText = previousValue + " " + operator;
+}
+
+// Perform calculation
+function calculate() {
+  let result;
+  const prev = parseFloat(previousValue);
+  const curr = parseFloat(currentValue);
+
+  if (isNaN(prev) || isNaN(curr)) return;
+
+  switch (operator) {
+    case "+":
+      result = prev + curr;
+      break;
+    case "-":
+      result = prev - curr;
+      break;
+    case "x":
+      result = prev * curr;
+      break;
+    case "÷":
+      result = prev / curr;
+      break;
+    default:
+      return;
   }
 
-  // Reset calculator
-  function reset() {
-    currentInput = "0";
-    previousInput = "";
-    operation = null;
-    resetScreen = false;
-  }
+  currentValue = result.toString();
+  operator = "";
+  previousValue = "";
+}
 
-  //erase input
-  function erase() {
-    currentInput = "0"
-  }
-  // Append number
-  function appendNumber(number) {
-    if (currentInput === "0" || resetScreen) {
-      currentInput = number;
-      resetScreen = false;
-    } else {
-      currentInput += number;
-    }
-  }
+// Button click handling
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    const value = button.innerText;
 
-  // Choose operation
-  function chooseOperation(op) {
-    if (operation !== null) calculate();
-    previousInput = `${currentInput} ${op}`;
-    operation = op;
-    resetScreen = true;
-  }
-
-  // Calculate
-  function calculate() {
-    let computation;
-    const prev = parseFloat(previousInput);
-    const current = parseFloat(currentInput);
-    if (isNaN(prev) || isNaN(current)) return;
-
-    switch (operation) {
-      case "+":
-        computation = prev + current;
-        break;
-      case "-":
-        computation = prev - current;
-        break;
-      case "×":
-        computation = prev * current;
-        break;
-      case "÷":
-        computation = prev / current;
-        break;
-      case "%":
-        computation = prev % current;
-        break;
-      default:
-        return;
+    // Numbers & dot
+    if (button.classList.contains("number")) {
+      if (value === "." && currentValue.includes(".")) return;
+      currentValue = currentValue === "0" ? value : currentValue + value;
     }
 
-    currentInput = computation.toString();
-    operation = null;
-    previousInput = "";
-  }
+    // Operators
+    if (button.classList.contains("operator")) {
+      if (value === "X") {
+        // Backspace
+        currentValue = currentValue.slice(0, -1) || "0";
+      } else {
+        operator = value;
+        previousValue = currentValue;
+        currentValue = "0";
+      }
+    }
 
-  // Add event listeners to buttons
-  document.querySelectorAll(".key").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (button.classList.contains("number")) {
-        appendNumber(button.textContent);
-      } else if (button.classList.contains("operator")) {
-        chooseOperation(button.textContent);
-      } else if (button.classList.contains("equals")) {
-        calculate();
-      } else if (button.textContent === "AC") {
-        reset();
-      } else if (button.textContent === "+/-") {
-        currentInput = (parseFloat(currentInput) * -1).toString();
-      } else if (button.textContent === ".") {
-        if (resetScreen) {
-          currentInput = "0.";
-          resetScreen = false;
-          return;
-        }
-        if (currentInput.includes(".")) return;
-        currentInput += ".";
-      } else if (button.textContent === "%") {
-        currentInput = (parseFloat(currentInput) / 100).toString();
+    // Equals
+    if (button.classList.contains("equals")) {
+      calculate();
+    }
+
+    // Functions
+    if (button.classList.contains("function")) {
+      if (value === "AC") {
+        currentValue = "0";
+        previousValue = "";
+        operator = "";
       }
 
-      updateDisplay();
-    });
+      if (value === "+/-") {
+        currentValue = (parseFloat(currentValue) * -1).toString();
+      }
+
+      if (value === "%") {
+        currentValue = (parseFloat(currentValue) / 100).toString();
+      }
+    }
+
+    updateDisplay();
   });
 });
+
+// Initial display
+updateDisplay();
